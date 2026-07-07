@@ -12,7 +12,7 @@ export default defineConfig({
       start: { entry: "start.js" },
       router: { entry: "router.jsx" },
     }),
-    nitro({ preset: process.env.VERCEL ? "vercel" : "node-server" }),
+    nitro({ preset: process.env.VERCEL ? "vercel" : process.env.NETLIFY ? "netlify" : "node-server" }),
     viteReact(),
   ],
   resolve: {
